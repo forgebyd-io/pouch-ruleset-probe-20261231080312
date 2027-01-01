@@ -1,0 +1,18 @@
+name: Layered probe author
+on:
+  workflow_dispatch:
+permissions:
+  pull-requests: write
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open a pull request for the synthetic contributor fixture
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pulls" \
+            -f title='Synthetic distinct-author probe' \
+            -f head=probe-layer-contributor -f base=develop \
+            -f body='Synthetic fixture. The opening identity is distinct from the review and merge actor.' \
+            --jq '{number,author:.user.login,head:.head.sha}'
